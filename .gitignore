@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# n8n local/runtime exports
+.n8n/
+credentials/
+*.credentials.json
+
+# Node / Python local artifacts
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# IDE / editor
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.log
