@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "workflows": [
+    {
+      "file": "VANTIX-Agile-Delivery-Admin-Workload-Sentinel-v1.1.3-public.json",
+      "jsonValid": true,
+      "activeFalse": true,
+      "nodeCount": 37,
+      "connectionEdgeCount": 34,
+      "duplicateNodeNames": false,
+      "brokenTargets": [],
+      "publicMetadataAbsent": true,
+      "secretPatternHits": [],
+      "mockHumanApprovalPresent": true,
+      "obsoleteWaitNodePresent": false
+    }
+  ],
+  "errors": []
+}

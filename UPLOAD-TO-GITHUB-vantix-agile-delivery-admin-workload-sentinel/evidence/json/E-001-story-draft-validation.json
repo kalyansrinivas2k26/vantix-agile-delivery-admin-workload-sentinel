@@ -1,0 +1,266 @@
+[
+  {
+    "schemaValid": true,
+    "routeTo": "ai_critique",
+    "errors": [],
+    "normalized": {
+      "schemaVersion": "1.0.0",
+      "intakeId": "INT-2026-000101",
+      "source": "enhancement_request",
+      "sourceReference": null,
+      "title": "Add validation rule to prevent blank Opportunity Close Date",
+      "description": "Sales ops has reported that Opportunities are being marked Closed Won without a Close Date populated, which breaks the forecasting report. Need a validation rule on the Opportunity object.",
+      "submittedBy": "sales.ops@example.com",
+      "submittedAt": "2026-07-20T09:00:00.000Z",
+      "affectedComponents": [
+        "Opportunity",
+        "Forecasting Report"
+      ],
+      "businessJustificationStated": "Forecasting report accuracy directly affects the weekly pipeline review with leadership.",
+      "expectedOutcomeStated": "Users cannot save a Closed Won Opportunity without a Close Date.",
+      "evidenceLinks": [
+        "https://internal.example.com/tickets/SOPS-4821"
+      ],
+      "dependenciesStated": [],
+      "urgencyClaimedByRequester": "medium"
+    },
+    "existingOpenItems": [],
+    "duplicateCheck": {
+      "isDuplicate": false,
+      "isRelated": false,
+      "matchedIntakeIds": [],
+      "bestMatchIntakeId": null,
+      "similarityScore": 0,
+      "relatedMatches": [],
+      "recordsEvaluated": 0,
+      "recordsSkipped": [],
+      "thresholdsUsed": {
+        "duplicate": 0.72,
+        "related": 0.4
+      },
+      "routeTo": "dor_scoring"
+    },
+    "dorScore": 1,
+    "dorStatus": "ready",
+    "dorChecks": {
+      "hasClearDescription": true,
+      "hasExpectedOutcome": true,
+      "hasEvidence": true,
+      "hasBusinessJustification": true,
+      "hasAffectedComponents": true,
+      "hasNoUnresolvedDependencyGap": true
+    },
+    "missingChecks": [],
+    "thresholdsUsed": {
+      "ready": 0.75,
+      "insufficientEvidence": 0.35
+    },
+    "weightsUsed": {
+      "hasClearDescription": 0.15,
+      "hasExpectedOutcome": 0.2,
+      "hasEvidence": 0.2,
+      "hasBusinessJustification": 0.15,
+      "hasAffectedComponents": 0.15,
+      "hasNoUnresolvedDependencyGap": 0.15
+    },
+    "priorityScore": 0.52,
+    "priorityBand": "medium",
+    "priorityCalculation": {
+      "sourceWeight": 0.4,
+      "urgencyWeight": 0.4,
+      "dorScore": 1,
+      "contributions": {
+        "source": 0.2,
+        "urgency": 0.12,
+        "readiness": 0.2
+      },
+      "weights": {
+        "source": 0.5,
+        "urgency": 0.3,
+        "readiness": 0.2
+      }
+    },
+    "riskIndex": {
+      "likelihoodBand": "low",
+      "impactBand": "medium",
+      "compositeScore": 2,
+      "likelihoodPoints": 0,
+      "impactPoints": 2,
+      "likelihoodFactors": [],
+      "impactFactors": [
+        "one_or_two_components_affected",
+        "business_impact_documented"
+      ],
+      "note": "Deterministic delivery-risk likelihood × impact matrix. It is a governed prioritisation aid, not a statistical probability or predictive model."
+    },
+    "workloadImpact": {
+      "assignedAdminId": "admin_priya",
+      "currentWipForAdmin": 3,
+      "projectedWipForAdmin": 4,
+      "wipLimit": 5,
+      "utilizationBefore": 0.6,
+      "utilizationAfter": 0.8,
+      "capacityBreached": false,
+      "assignmentReason": "least_utilized_admin_with_available_capacity",
+      "capacityDataSource": "demo_fallback",
+      "invalidAdminRecords": []
+    },
+    "scoringVersion": "1.1.0",
+    "aiStoryDraftRaw": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"intakeId\": \"INT-2026-000101\",\n  \"storyId\": \"STORY-INT-2026-000101\",\n  \"userStory\": \"As a Sales User, I want to be prevented from saving an Opportunity as Closed Won without a Close Date, so that forecasting reports are accurate.\",\n  \"acceptanceCriteria\": [\n    \"The system prevents a user from saving an Opportunity record with a Stage of Closed Won when the Close Date field is blank.\"\n  ],\n  \"clarificationQuestions\": [\n    \"Are there any existing automations (e.g., flows, process builders) that might set the Close Date automatically that need to be considered before implementing a validation rule?\",\n    \"Is there a specific date range or format expected for the Close Date when an Opportunity is Closed Won?\"\n  ],\n  \"assumptionsMade\": [\n    \"The 'Close Date' field is a standard Salesforce Date field.\",\n    \"The 'Stage' field is a standard Salesforce Picklist field.\",\n    \"The validation rule should apply to all users who can edit Opportunity records.\"\n  ],\n  \"effortBandSuggested\": \"S\",\n  \"confidence\": 0.9,\n  \"evidenceReferenced\": [\n    \"https://internal.example.com/tickets/SOPS-4821\"\n  ]\n}"
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 431,
+        "candidatesTokenCount": 305,
+        "totalTokenCount": 1848,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 431
+          }
+        ],
+        "thoughtsTokenCount": 1112,
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-2.5-flash",
+      "responseId": "Nhl1apTbNbbnnsEPj96mSQ"
+    },
+    "aiStoryResponseMetadata": {
+      "finishReason": "STOP",
+      "candidateCount": 1,
+      "promptFeedback": null,
+      "usageMetadata": {
+        "promptTokenCount": 431,
+        "candidatesTokenCount": 305,
+        "totalTokenCount": 1848,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 431
+          }
+        ],
+        "thoughtsTokenCount": 1112,
+        "serviceTier": "standard"
+      }
+    },
+    "storyDraft": {
+      "intakeId": "INT-2026-000101",
+      "storyId": "STORY-INT-2026-000101",
+      "userStory": "As a Sales User, I want to be prevented from saving an Opportunity as Closed Won without a Close Date, so that forecasting reports are accurate.",
+      "acceptanceCriteria": [
+        "The system prevents a user from saving an Opportunity record with a Stage of Closed Won when the Close Date field is blank."
+      ],
+      "clarificationQuestions": [
+        "Are there any existing automations (e.g., flows, process builders) that might set the Close Date automatically that need to be considered before implementing a validation rule?",
+        "Is there a specific date range or format expected for the Close Date when an Opportunity is Closed Won?"
+      ],
+      "assumptionsMade": [
+        "The 'Close Date' field is a standard Salesforce Date field.",
+        "The 'Stage' field is a standard Salesforce Picklist field.",
+        "The validation rule should apply to all users who can edit Opportunity records."
+      ],
+      "effortBandSuggested": "S",
+      "confidence": 0.9,
+      "evidenceReferenced": [
+        "https://internal.example.com/tickets/SOPS-4821"
+      ]
+    },
+    "storyDraftValid": true,
+    "storyDraftErrors": [],
+    "storyDraftWarnings": [],
+    "storyValidationVersion": "1.1.0",
+    "critiqueRequestBody": {
+      "systemInstruction": {
+        "parts": [
+          {
+            "text": "You are the independent critique component of the VANTIX Salesforce Agile Delivery and Admin Workload Sentinel. Compare the governed story draft only against the supplied deterministic intake evidence. Flag invented roles, requirements, business value, technical solutions, dependencies, unsupported acceptance criteria, missing evidence, and assumptions presented as established facts. Do not approve the work, rewrite the story, create new requirements, alter identifiers, change deterministic scores, or recommend an unapproved Salesforce change. The supplied intakeId and storyId must be returned unchanged. Return only valid JSON matching the required response schema."
+          }
+        ]
+      },
+      "contents": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"task\":\"Independently critique the governed story draft against the authorised deterministic intake evidence.\",\"requiredIdentity\":{\"intakeId\":\"INT-2026-000101\",\"storyId\":\"STORY-INT-2026-000101\"},\"authorisedEvidence\":{\"intakeId\":\"INT-2026-000101\",\"source\":\"enhancement_request\",\"sourceReference\":null,\"title\":\"Add validation rule to prevent blank Opportunity Close Date\",\"description\":\"Sales ops has reported that Opportunities are being marked Closed Won without a Close Date populated, which breaks the forecasting report. Need a validation rule on the Opportunity object.\",\"affectedComponents\":[\"Opportunity\",\"Forecasting Report\"],\"businessJustificationStated\":\"Forecasting report accuracy directly affects the weekly pipeline review with leadership.\",\"expectedOutcomeStated\":\"Users cannot save a Closed Won Opportunity without a Close Date.\",\"evidenceLinks\":[\"https://internal.example.com/tickets/SOPS-4821\"],\"dependenciesStated\":[]},\"draftToCritique\":{\"intakeId\":\"INT-2026-000101\",\"storyId\":\"STORY-INT-2026-000101\",\"userStory\":\"As a Sales User, I want to be prevented from saving an Opportunity as Closed Won without a Close Date, so that forecasting reports are accurate.\",\"acceptanceCriteria\":[\"The system prevents a user from saving an Opportunity record with a Stage of Closed Won when the Close Date field is blank.\"],\"clarificationQuestions\":[\"Are there any existing automations (e.g., flows, process builders) that might set the Close Date automatically that need to be considered before implementing a validation rule?\",\"Is there a specific date range or format expected for the Close Date when an Opportunity is Closed Won?\"],\"assumptionsMade\":[\"The 'Close Date' field is a standard Salesforce Date field.\",\"The 'Stage' field is a standard Salesforce Picklist field.\",\"The validation rule should apply to all users who can edit Opportunity records.\"],\"effortBandSuggested\":\"S\",\"confidence\":0.9,\"evidenceReferenced\":[\"https://internal.example.com/tickets/SOPS-4821\"]}}"
+            }
+          ]
+        }
+      ],
+      "generationConfig": {
+        "temperature": 0,
+        "responseMimeType": "application/json",
+        "responseSchema": {
+          "type": "OBJECT",
+          "required": [
+            "intakeId",
+            "storyId",
+            "inventedContentFlag",
+            "missingEvidenceFlag",
+            "unsupportedAcceptanceCriteria",
+            "routingRecommendation",
+            "critiqueNotes",
+            "overallConfidence"
+          ],
+          "properties": {
+            "intakeId": {
+              "type": "STRING"
+            },
+            "storyId": {
+              "type": "STRING"
+            },
+            "inventedContentFlag": {
+              "type": "BOOLEAN"
+            },
+            "missingEvidenceFlag": {
+              "type": "BOOLEAN"
+            },
+            "unsupportedAcceptanceCriteria": {
+              "type": "ARRAY",
+              "items": {
+                "type": "STRING"
+              }
+            },
+            "routingRecommendation": {
+              "type": "STRING",
+              "enum": [
+                "proceed_to_human_review",
+                "request_more_evidence",
+                "likely_duplicate",
+                "reject_out_of_scope"
+              ]
+            },
+            "critiqueNotes": {
+              "type": "ARRAY",
+              "items": {
+                "type": "STRING"
+              }
+            },
+            "overallConfidence": {
+              "type": "NUMBER"
+            }
+          }
+        }
+      }
+    },
+    "critiqueRequestMetadata": {
+      "version": "1.1.0",
+      "intakeId": "INT-2026-000101",
+      "storyId": "STORY-INT-2026-000101",
+      "preparedAt": "2026-08-06T23:31:09.329Z",
+      "contextPolicy": "minimum_authorised_intake_evidence"
+    }
+  }
+]
