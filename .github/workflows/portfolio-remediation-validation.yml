@@ -1,0 +1,49 @@
+name: Validate Project 2 Portfolio Preview
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Validate repository controls
+        run: python scripts/validate_remediation.py
+
+      - name: Validate governed workflow graph invariants
+        run: python scripts/validate_graph_invariants.py
+
+      - name: Execute exact-node offline tests
+        run: |
+          node tests/offline_exact_node_tests.js \
+            workflows/VANTIX-Agile-Delivery-Admin-Workload-Sentinel-v1.1.3-public.json \
+            /tmp/offline-exact-node-results.json
+          python - <<'PY2'
+          import json
+          expected=json.load(open('evidence/offline-exact-node-test-results.json'))
+          actual=json.load(open('/tmp/offline-exact-node-results.json'))
+          expected.pop('generatedAt',None)
+          actual.pop('generatedAt',None)
+          assert actual == expected, 'Offline exact-node test results drifted from committed evidence'
+          print('OFFLINE EXACT-NODE EVIDENCE REPRODUCED')
+          PY2
+
+      - name: Verify SHA-256 ledger
+        run: python scripts/checksums.py --check
