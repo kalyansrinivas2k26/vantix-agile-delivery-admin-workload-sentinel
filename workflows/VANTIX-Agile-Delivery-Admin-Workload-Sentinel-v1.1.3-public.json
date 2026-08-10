@@ -1,5 +1,5 @@
 {
-  "name": "VANTIX Agile Delivery & Admin Workload Sentinel v1.1.3 — Public Portfolio Export",
+  "name": "VANTIX Agile Delivery & Admin Workload Sentinel v1.1.3 — Audited Baseline",
   "nodes": [
     {
       "parameters": {},
@@ -261,7 +261,7 @@
           "timeout": 90000
         },
         "bodyParametersJson": "{\n  \"systemInstruction\": {\n    \"parts\": [\n      {\n        \"text\": \"You are the bounded story-drafting component of the VANTIX Salesforce Agile Delivery and Admin Workload Sentinel. Use only the supplied deterministic intake evidence. Draft one user story, evidence-supported acceptance criteria, clarification questions, clearly labelled assumptions requiring human confirmation, and a non-authoritative effort band. For this controlled positive-path test, acceptanceCriteria must contain exactly one criterion: The system prevents a user from saving an Opportunity record with a Stage of Closed Won when the Close Date field is blank. Do not add an error-message requirement. Do not add profile exemptions. Do not add other Opportunity stages. Do not add field-visibility requirements. Do not add new Salesforce fields. Do not add implementation details beyond the validation-rule requirement explicitly stated in the intake. Do not invent requirements, evidence, business value, dependencies, access rules or technical constraints. Clarification questions may identify unresolved matters, but they must not be converted into acceptance criteria or established facts. Assumptions must remain clearly labelled as assumptions. The evidenceReferenced array must contain only this exact value: https://internal.example.com/tickets/SOPS-4821. Do not include intakeId, storyId, title or any other identifier in evidenceReferenced. Return only valid JSON matching the required schema.\"\n      }\n    ]\n  },\n  \"contents\": [\n    {\n      \"role\": \"user\",\n      \"parts\": [\n        {\n          \"text\": \"Create a governed backlog-ready Salesforce story for intake INT-2026-000101. Source: enhancement_request. Title: Add validation rule to prevent blank Opportunity Close Date. Description: Sales ops has reported that Opportunities are being marked Closed Won without a Close Date populated, which breaks the forecasting report. Need a validation rule on the Opportunity object. Business justification: Forecasting report accuracy directly affects the weekly pipeline review with leadership. Expected outcome: Users cannot save a Closed Won Opportunity without a Close Date. Affected components: Opportunity and Forecasting Report. Allowed evidence reference: https://internal.example.com/tickets/SOPS-4821. The acceptanceCriteria array must contain exactly one item: The system prevents a user from saving an Opportunity record with a Stage of Closed Won when the Close Date field is blank.\"\n        }\n      ]\n    }\n  ],\n  \"generationConfig\": {\n    \"temperature\": 0,\n    \"responseMimeType\": \"application/json\",\n    \"responseSchema\": {\n      \"type\": \"OBJECT\",\n      \"required\": [\n        \"intakeId\",\n        \"storyId\",\n        \"userStory\",\n        \"acceptanceCriteria\",\n        \"clarificationQuestions\",\n        \"assumptionsMade\",\n        \"effortBandSuggested\",\n        \"confidence\",\n        \"evidenceReferenced\"\n      ],\n      \"properties\": {\n        \"intakeId\": {\n          \"type\": \"STRING\"\n        },\n        \"storyId\": {\n          \"type\": \"STRING\"\n        },\n        \"userStory\": {\n          \"type\": \"STRING\"\n        },\n        \"acceptanceCriteria\": {\n          \"type\": \"ARRAY\",\n          \"minItems\": 1,\n          \"maxItems\": 1,\n          \"items\": {\n            \"type\": \"STRING\"\n          }\n        },\n        \"clarificationQuestions\": {\n          \"type\": \"ARRAY\",\n          \"items\": {\n            \"type\": \"STRING\"\n          }\n        },\n        \"assumptionsMade\": {\n          \"type\": \"ARRAY\",\n          \"items\": {\n            \"type\": \"STRING\"\n          }\n        },\n        \"effortBandSuggested\": {\n          \"type\": \"STRING\",\n          \"enum\": [\n            \"S\",\n            \"M\",\n            \"L\",\n            \"XL\",\n            \"unknown\"\n          ]\n        },\n        \"confidence\": {\n          \"type\": \"NUMBER\"\n        },\n        \"evidenceReferenced\": {\n          \"type\": \"ARRAY\",\n          \"minItems\": 1,\n          \"maxItems\": 1,\n          \"items\": {\n            \"type\": \"STRING\",\n            \"enum\": [\n              \"https://internal.example.com/tickets/SOPS-4821\"\n            ]\n          }\n        }\n      }\n    }\n  }\n}",
-        "headerParametersJson": "\n{\n  \"x-goog-api-key\": \"={{$env.GEMINI_API_KEY}}\",\n  \"Content-Type\": \"application/json\"\n}"
+        "headerParametersJson": "\n{\n  \"x-goog-api-key\": \"{{GEMINI_API_KEY}}\",\n  \"Content-Type\": \"application/json\"\n}"
       },
       "id": "ada6936d-792a-49d8-8c6e-b69747039cc4",
       "name": "AI: Story Draft (Gemini/Claude — see prompts/story_draft_prompt.md)",
@@ -338,7 +338,7 @@
           "timeout": 120000
         },
         "bodyParametersJson": "={{ $json.critiqueRequestBody }}",
-        "headerParametersJson": "{\n  \"x-goog-api-key\": \"={{$env.GEMINI_API_KEY}}\",\n  \"Content-Type\": \"application/json\"\n}"
+        "headerParametersJson": "{\n  \"x-goog-api-key\": \"{{GEMINI_API_KEY}}\",\n  \"Content-Type\": \"application/json\"\n}"
       },
       "id": "7b06085e-a796-4338-a37e-dc8d06da8100",
       "name": "AI: Independent Critique (see prompts/critique_prompt.md)",
@@ -994,6 +994,11 @@
     "binaryMode": "separate",
     "availableInMCP": false
   },
+  "versionId": "d4051853-66ce-468c-9134-eff38468acb5",
+  "meta": {
+    "instanceId": "d5534f1768230eacf3a7a1ea257503830214c8353ba9bd8612bf6ea4a102853f"
+  },
   "nodeGroups": [],
+  "id": "gLpjXiAWzYfR1ynt",
   "tags": []
 }

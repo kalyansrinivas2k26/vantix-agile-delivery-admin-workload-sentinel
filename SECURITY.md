@@ -1,9 +1,25 @@
 # Security Policy
 
-Public artifacts must not contain live credentials, OAuth secrets, provider API keys, webhook-resume tokens, customer records or unnecessary environment identifiers.
+## Public Portfolio Preview
 
-The included n8n workflow is inactive on import and uses `{{$env.GEMINI_API_KEY}}` rather than an embedded provider key.
+This repository is a sanitized portfolio artifact, not a production security certification.
 
-An earlier archived development export contained a Gemini API key. That archived file must not be published, and the credential must be rotated before further use.
+### Report a problem
 
-Any future secret exposure requires credential rotation, public-artifact remediation, a fresh secret scan and an auditable corrective-action record.
+Do not open a public issue containing credentials, access tokens, customer data or exploitable secrets.
+
+### Public-artifact rules
+
+- no active credentials or provider keys;
+- no customer-identifying production data;
+- AI output remains non-authoritative for approval/persistence;
+- malformed/adverse AI output must fail closed;
+- human approval is required before backlog persistence;
+- demo identity fields must not be described as authenticated production identity;
+- documented security controls must not be described as executed unless test evidence exists.
+
+### Historical credential status
+
+A prior archived development export exposed a Gemini credential. The current public artifact is sanitized, but credential rotation/revocation remains **owner-confirmation required** unless independent evidence is supplied.
+
+See `docs/SECURITY_EVIDENCE_BOUNDARY.md`.

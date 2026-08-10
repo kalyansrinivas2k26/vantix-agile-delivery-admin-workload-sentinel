@@ -1,0 +1,103 @@
+{
+  "evidenceClass": "OFFLINE_EXACT_NODE_CODE_EXECUTION",
+  "n8nRuntimeExecution": false,
+  "workflowName": "VANTIX Agile Delivery & Admin Workload Sentinel v1.1.3 — Audited Baseline",
+  "workflowSha256": "68c0ffbb0e2266493910e79018ea15e3f4dce7a6c03565fd41cd52bcd73b09ee",
+  "generatedAt": "2026-08-09T11:24:44.521Z",
+  "testCount": 9,
+  "passCount": 9,
+  "failCount": 0,
+  "tests": [
+    {
+      "id": "OT-APP-01_valid_demo_identity_field_approval",
+      "status": "PASS",
+      "details": {
+        "approvalGranted": true,
+        "routeTo": "backlog_write",
+        "decidedBy": "portfolio-reviewer@example.com",
+        "evidenceBoundary": "required identity field; not authenticated identity proof"
+      }
+    },
+    {
+      "id": "OT-APP-02_story_identity_mismatch_fails_closed",
+      "status": "PASS",
+      "details": {
+        "approvalGranted": false,
+        "routeTo": "no_backlog_write",
+        "approvalErrors": [
+          "storyId_mismatch"
+        ]
+      }
+    },
+    {
+      "id": "OT-APP-03_missing_decider_fails_closed",
+      "status": "PASS",
+      "details": {
+        "approvalGranted": false,
+        "routeTo": "no_backlog_write",
+        "approvalErrors": [
+          "decidedBy_missing"
+        ]
+      }
+    },
+    {
+      "id": "OT-APP-04_rejected_never_writes",
+      "status": "PASS",
+      "details": {
+        "approvalGranted": false,
+        "routeTo": "no_backlog_write",
+        "reason": "status_not_approved:rejected"
+      }
+    },
+    {
+      "id": "OT-AI-01_malformed_story_json_fails_closed",
+      "status": "PASS",
+      "details": {
+        "storyDraftValid": false,
+        "routeTo": "human_review_invalid_ai_output"
+      }
+    },
+    {
+      "id": "OT-AI-02_malformed_critique_json_fails_closed",
+      "status": "PASS",
+      "details": {
+        "critiqueValid": false,
+        "critiqueSafeToReview": false,
+        "routeTo": "human_review_invalid_critique"
+      }
+    },
+    {
+      "id": "OT-VER-01_valid_acceptance_evidence_matches",
+      "status": "PASS",
+      "details": {
+        "status": "verified_match",
+        "outcomeMatch": true,
+        "matchedCriteria": [
+          "Users cannot save a Closed Won Opportunity without a Close Date."
+        ]
+      }
+    },
+    {
+      "id": "OT-VER-02_missing_evidence_not_completed",
+      "status": "PASS",
+      "details": {
+        "status": "not_yet_completed",
+        "outcomeMatch": null
+      }
+    },
+    {
+      "id": "OT-SIGMA-01_20_record_measurement_window",
+      "status": "PASS",
+      "details": {
+        "unitsProcessed": 20,
+        "totalDefects": 3,
+        "totalOpportunities": 80,
+        "dpmo": 37500,
+        "firstPassYield": 0.85,
+        "observationCount": 20,
+        "controlChartEligible": true,
+        "controlChartBoundary": "The minimum observation threshold has been met. Control limits must still be calculated using an appropriate chart type and stable process assumptions."
+      }
+    }
+  ]
+}
