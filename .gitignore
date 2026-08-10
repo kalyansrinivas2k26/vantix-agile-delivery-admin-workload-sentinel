@@ -1,27 +1,38 @@
-# macOS
+# OS / editor
 .DS_Store
-
-# Environment / secrets
-.env
-.env.*
-!.env.example
-
-# n8n local/runtime exports
-.n8n/
-credentials/
-*.credentials.json
-
-# Node / Python local artifacts
-node_modules/
-__pycache__/
-*.pyc
-.venv/
-venv/
-
-# IDE / editor
+Thumbs.db
 .vscode/
 .idea/
 
-# Temporary files
-*.tmp
+# Secrets / environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials/
+secrets/
+
+# Runtime / dependencies
+node_modules/
+.n8n/
+__pycache__/
+.venv/
+venv/
+
+# Temporary/build
 *.log
+*.tmp
+coverage/
+dist/
+build/
+.npmrc
+*.env
+*.credentials.json
+*.secret.json
+
+# Local validation outputs
+validation-output/
+*.local.json
